@@ -46,6 +46,7 @@ LATEX_PREAMBLE = r"\usepackage{amsmath}\usepackage{libertinus}\usepackage{libert
 # height of a table row on Markdown slides, in inches.
 BODY, QUESTION, TITLE, TABLE, TABLE_HEADER, ROW = 24, 36, 40, 28, 20, 0.6
 TITLE_SLIDE = (44, 28, 24)  # title slide: title, subtitle, author
+TITLE_LOGOS = (0.6, 0.6, 0.45)  # logos on the title slide: height, space between, space below (inches)
 NOTES_SIZE, NOTES_SPACE = 16, 5  # speaker notes: font size and space after each paragraph
 
 # Drawings: matplotlib sketch params, amplitude (px at 100 dpi), wavelength, randomness; and the

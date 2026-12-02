@@ -247,10 +247,26 @@ def place(shape, y, h, w=TEXT_W):
     return tf
 
 
+def logos(s, paths):
+    """The logos of the title slide: pictures at one height, side by side in a row centred at the
+    bottom of the slide (STYLE.TITLE_LOGOS: their height, the space between them and the space
+    below them, in inches). Paths are relative to the .qmd."""
+    h, gap, below = style.STYLE.TITLE_LOGOS
+    for p in paths:
+        if not os.path.isfile(p):
+            raise SystemExit(f"{QMD}: no logo {p!r} (quinto: logos), relative to {DIR}")
+    pics = [pic(s, p, 0, H - below - h, h=h) for p in paths]
+    x = (W - sum(p.width for p in pics) / 914400 - gap * (len(pics) - 1)) / 2
+    for p in pics:
+        p.left = Inches(x)
+        x += p.width / 914400 + gap
+
+
 def title_slide(meta):
     """The title slide, laid out as the title block of a LaTeX article: the title, then the subtitle
     and the author, centred together as one block a little above the middle of the slide. It has
-    no slide number."""
+    no slide number. The logos in the YAML header (quinto: logos), if any, go in a row at the
+    bottom (see logos())."""
     s = new("TITLE")
     ph = {str(p.placeholder_format.type).split()[0]: p for p in s.placeholders}
     if "SLIDE_NUMBER" in ph:
@@ -271,6 +287,8 @@ def title_slide(meta):
         y += h
     if len(blocks) == 1 and "SUBTITLE" in ph:  # no subtitle or author: drop the empty placeholder
         ph["SUBTITLE"]._element.getparent().remove(ph["SUBTITLE"]._element)
+    paths = (qmd.meta().get("quinto") or {}).get("logos") or []
+    logos(s, [paths] if isinstance(paths, str) else [str(p) for p in paths])
     return s
 
 

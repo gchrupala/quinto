@@ -54,7 +54,7 @@ Generated files go to `_quinto/` next to the .qmd (or to the directory in `QUINT
 
 ## The .qmd file
 
-- A YAML header gives the title, an optional subtitle and the author, which make the title slide, the format (`format: quinto-revealjs` and `engine: markdown`) and optionally the style (`quinto: style: ...`).
+- A YAML header gives the title, an optional subtitle and the author, which make the title slide, the format (`format: quinto-revealjs` and `engine: markdown`) and optionally the style (`quinto: style: ...`) and logos for the title slide (`quinto: logos: [a.png, b.png]`, paths relative to the .qmd). The logos are set at one height, side by side in a row centred at the bottom of the title slide.
 - A Python cell before the first slide (`from quinto import *`) is the setup: it imports the helpers of `style.py` and defines what several slides use. The cells run with the directory of the .qmd as the current directory, so paths can be relative to it.
 - Each `## {#key}` starts a slide. The key names the slide; the preview and the .pptx use it to match notes to slides.
 - A slide is either a Python cell or Markdown. A cell draws the slide with the helpers of `style.py`: `s = new()`, then `tb`, `arrow`, `pic`, `table` and so on. All cells share one namespace, in order. Markdown slides are laid out by `build.py`: a title, paragraphs, `::: question` and tables (booktabs), centred together on the slide, with `[text]{.accent}` and `[text]{.grey}` for colour. Only this small set of Markdown is supported; anything else is an error. To centre a Markdown slide, its paragraph heights are estimated from the width of the words, so the text can sit slightly off centre when PowerPoint or the browser breaks a line differently.
