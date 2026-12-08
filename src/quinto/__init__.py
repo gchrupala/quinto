@@ -25,10 +25,18 @@ def _helpers():
     return names
 
 
+def _is_module(name):
+    import os
+    here = os.path.dirname(__file__)
+    return os.path.exists(os.path.join(here, name + ".py")) or os.path.isdir(os.path.join(here, name))
+
+
 def __getattr__(name):
     if name == "__all__":
         return list(_helpers())
-    if "quinto.style" in sys.modules:  # the helpers, once style.py is imported
+    # The helpers, once style.py is imported; never for the name of a module of the package, which
+    # the import system looks up here while it imports that module (style.py imports styles).
+    if "quinto.style" in sys.modules and not _is_module(name):
         helpers = _helpers()
         if name in helpers:
             return helpers[name]

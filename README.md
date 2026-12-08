@@ -34,7 +34,7 @@ Other requirements:
   - Noto Serif CJK SC, for Chinese: Debian/Ubuntu package `fonts-noto-cjk`.
   - The .pptx only names the fonts, so LibreOffice or PowerPoint substitutes another font, without a warning, for any font that is missing. `quinto render` and `quinto pdf` therefore stop if a font is missing.
 - Formulas (`formula()` in `style.py`) are set by LaTeX through matplotlib, with the preamble of the style. zeroclutter uses the Libertinus math fonts, which need a TeX installation with `latex`, `dvipng` and the packages amsmath, libertinus and libertinust1math (on Debian/Ubuntu: `texlive-latex-extra`, `texlive-fonts-extra`, `dvipng`). LaTeX in several colours (`latex()`) is set by `pdflatex` instead, with the packages xcolor and fancybox, and converted to PNG by `pdftocairo` (package `poppler-utils`).
-- To check the real deck and export PDFs in LibreOffice (`quinto render`, `quinto pdf`): LibreOffice (`soffice`) and `pdftoppm` (package `poppler-utils`). Screenshots of the preview (`quinto shot`) need Google Chrome or Chromium.
+- To check the real deck and export PDFs in LibreOffice (`quinto render`, `quinto pdf`): LibreOffice (`soffice`) and `pdftoppm` (package `poppler-utils`). Videos (`video()`): `ffmpeg`, for their posters. Screenshots of the preview (`quinto shot`) need Google Chrome or Chromium.
 
 ## Commands
 
@@ -115,7 +115,7 @@ Line breaks in the browser are close to those in PowerPoint, but not always iden
 
 ## Figures
 
-`audio()` in `style.py` puts a sound clip on a slide as a loudspeaker icon; in the preview and in reveal.js, clicking the icon plays it. An animation is an animated GIF, drawn like any other figure with `figure(draw, ext="gif")`. `icon()` draws monochrome Noto Emoji.
+`audio()` in `style.py` puts a sound clip on a slide as a loudspeaker icon; in the preview and in reveal.js, clicking the icon plays it. `video(s, "clip.mp4", x, y, w)` puts a video (MP4) on a slide; clicking it plays or pauses it, in the .pptx, the preview and reveal.js. Before it plays, and in the PDFs, it shows its poster: its first frame by default, `poster="last"` for the last one, or the path of an image. The frames are taken with ffmpeg, which must be installed. An animation is an animated GIF, drawn like any other figure with `figure(draw, ext="gif")`. `icon()` draws monochrome Noto Emoji.
 
 Figures are cached in `_quinto/fig/`. A figure is drawn again only when its inputs change. The helpers in `style.py` (`arrow`, `icon`, `dep_tree`) know their inputs. A figure drawn in a cell goes in a function that saves it to the path it is given, called through `figure`: `pic(s, figure(draw_tree), ...)`. The key of such a figure is the source of the function, the values it reads from the cells, and the contents of any input files listed with `files=[...]`. Every key also includes `style.py` and the settings of the style, so a change there redraws all figures.
 

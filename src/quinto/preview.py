@@ -58,7 +58,7 @@ body.grid .wrap.current { outline: 3px solid #2e5c8a; }
 .slide p { margin: 0; white-space: pre-wrap; }
 .slide .tbl { position: absolute; border-collapse: collapse; table-layout: fixed; }
 .slide td { box-sizing: border-box; }
-.slide img, .slide .shape { position: absolute; }
+.slide img, .slide video, .slide .shape { position: absolute; }
 .notes { position: absolute; box-sizing: border-box; }
 .notes p { margin: 0; }
 .notes .mark { display: inline-block; text-indent: 0; }

@@ -2,7 +2,7 @@
 
 Converts the presentation in memory to one HTML fragment per slide, positioned in points on a page of
 the slide size. It covers what the decks use: text boxes and placeholders, booktabs tables,
-pictures, audio clips and filled ellipses or rectangles. Pictures are written to img/ next to slides.json, named
+pictures, audio and video clips and filled ellipses or rectangles. Pictures are written to img/ next to slides.json, named
 by their content, so that the browser can cache them.
 
 Line breaks in the browser are close to those in PowerPoint but not identical; render.py renders
@@ -193,7 +193,8 @@ def picture_shape(sh, imgdir):
 
 
 def media_shape(sh, imgdir):
-    """An audio clip: its poster picture, which plays or pauses the sound when clicked."""
+    """An audio clip: its poster picture, which plays or pauses the sound when clicked. A video clip:
+    a video element with the poster picture, which plays or pauses when clicked."""
     def store(blob, ext):
         name = hashlib.md5(blob).hexdigest()[:16] + "." + ext
         path = os.path.join(imgdir, name)
@@ -205,6 +206,9 @@ def media_shape(sh, imgdir):
     media = sh._element.find(".//{http://schemas.microsoft.com/office/powerpoint/2010/main}media")
     part = sh.part.related_part(media.get(qn("r:embed")))
     clip = store(part.blob, part.partname.ext)
+    if sh._element.find(".//" + qn("a:videoFile")) is not None:
+        return (f'<video src="img/{clip}" poster="img/{store(poster.blob, poster.ext)}" style="{box([sh])}" '
+                f'preload="auto" playsinline onclick="this.paused?this.play():this.pause()"></video>')
     play = "const a=this.nextElementSibling;a.paused?a.play():a.pause()"
     return (f'<img src="img/{store(poster.blob, poster.ext)}" style="{box([sh])};cursor:pointer" alt="play" '
             f'onclick="{play}"><audio src="img/{clip}" preload="auto"></audio>')

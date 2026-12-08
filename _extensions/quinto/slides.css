@@ -11,4 +11,4 @@
 .reveal .placed p { margin: 0; white-space: pre-wrap; }
 .reveal .placed .tbl { position: absolute; border-collapse: collapse; table-layout: fixed; margin: 0; }
 .reveal .placed td { box-sizing: border-box; border: 0; }
-.reveal .placed img, .reveal .placed .shape { position: absolute; margin: 0; max-width: none; max-height: none; }
+.reveal .placed img, .reveal .placed video, .reveal .placed .shape { position: absolute; margin: 0; max-width: none; max-height: none; }

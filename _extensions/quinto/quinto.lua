@@ -52,6 +52,7 @@ function Pandoc(doc)
 
   local function placed(html)
     html = html:gsub('src="img/', 'src="' .. rel .. '/img/')
+    html = html:gsub('poster="img/', 'poster="' .. rel .. '/img/')
     return pandoc.RawBlock("html", '<div class="placed">' .. html .. "</div>")
   end
 

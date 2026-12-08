@@ -428,6 +428,30 @@ def audio(s, path, cx, cy, size=40, color=INK):
     return sh
 
 
+def video(s, path, x, y, w=None, h=None, poster="first"):
+    """A video clip (an MP4) at (x, y), w × h slide inches, that plays when clicked. Give w or h, or
+    neither for the full width of the slide; the other follows from the video. The picture shown
+    before it plays (and in the PDFs) is the poster: "first" or "last" frame of the video, taken with
+    ffmpeg, or the path of an image."""
+    if poster in ("first", "last"):
+        frame = poster
+        poster = fig_path("poster", (os.path.abspath(path), os.path.getmtime(path), frame))
+        if not os.path.exists(poster):
+            import subprocess
+            seek = ["-sseof", "-0.1"] if frame == "last" else []
+            subprocess.run(["ffmpeg", "-v", "error", "-y", *seek, "-i", path, "-frames:v", "1",
+                            "-update", "1", poster], check=True)
+    from PIL import Image
+    with Image.open(poster) as im:
+        aspect = im.height / im.width
+    if w is None and h is None:
+        w = W
+    w = w if w is not None else h / aspect
+    h = h if h is not None else w * aspect
+    return s.shapes.add_movie(path, Inches(x), Inches(y), Inches(w), Inches(h),
+                              poster_frame_image=poster, mime_type="video/mp4")
+
+
 # ── saving ──────────────────────────────────────────────────────────────────
 
 def _drop_notes_numbers():
