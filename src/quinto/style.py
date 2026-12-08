@@ -113,6 +113,7 @@ def tb(s, x, y, w, h, paras, size=24, anchor="t", margin=0, **kw):
 
 
 def question(s, text, y=4.4, h=1.0, size=28):
+    """A question to the audience, centred, in accent italics. For lectures; see the style guide."""
     return tb(s, 0.8, y, W - 1.6, h, text if isinstance(text, list) else [text], size=size,
               italic=True, color=ACCENT, align="c", anchor="m")
 

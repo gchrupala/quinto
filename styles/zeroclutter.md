@@ -1,6 +1,6 @@
 # zeroclutter
 
-zeroclutter is a style for Quinto decks: spare and mostly monochrome, in the manner of a well-made LaTeX document. Each slide shows one thing, as a figure, a formula, a short prompt or a question, and the explanation is given by the speaker or in the speaker notes. It suits talks and lectures, including decks that are read afterwards, with their notes, as a handout.
+zeroclutter is a style for Quinto decks: spare and mostly monochrome, in the manner of a well-made LaTeX document. Each slide shows one thing, as a figure, a formula or a short prompt, and the explanation is given by the speaker or in the speaker notes. It suits talks and lectures, including decks that are read afterwards, with their notes, as a handout.
 
 A deck chooses it with `quinto: style: zeroclutter` in its YAML header; it is also the style of a deck that chooses none. The visual part of the style is set in `src/quinto/styles/zeroclutter.py`, and `style.py` draws with these settings. The other guidelines are about what goes on a slide and in its notes. A project can add its own rules, such as the length of a deck, how often to ask the audience a question, or who the notes are written for.
 
@@ -8,7 +8,7 @@ When asked to check, review or design a deck in this style, apply all of the fol
 
 ## Layout
 
-Slide bodies should be illustrative (figures, illustrations, formulas, short prompts, questions), not dense prose or bullet lists. The explanation belongs in what the speaker says or in the speaker notes, not in the body. Any figure, table or formula reproduced from an external source needs a citation in the notes (author/year, link where practical).
+Slide bodies should be illustrative (figures, illustrations, formulas, short prompts), not dense prose or bullet lists. The explanation belongs in what the speaker says or in the speaker notes, not in the body. Questions to the audience suit a lecture, less so a research talk: add them only to a lecture, or when the author asks for them. Any figure, table or formula reproduced from an external source needs a citation in the notes (author/year, link where practical).
 
 Keep bodies uncluttered: no side text boxes or takeaway lines. A legend is fine when it is simple, clear and unobtrusive; leave it out when it is redundant or adds clutter. Use titles sparingly: most slides need none; use one only where it adds meaning (for example, naming a method).
 
@@ -17,7 +17,7 @@ Keep bodies uncluttered: no side text boxes or takeaway lines. A legend is fine 
 Spare, in the manner of a well-made LaTeX document rather than a PowerPoint template. White background, no filled boxes or cards.
 
 - **Font:** Libertinus Serif for all text, IPA included (free from Google Fonts, so it works in PowerPoint and Google Slides; embed it when saving in PowerPoint). Noto Serif CJK SC for Chinese. IBM Plex Mono for code (Libertinus Mono has no bold). In `style.py`: `SERIF`, `CJK`, `MONO`.
-- **Colour:** near-black text (`INK`, 1A1A1A) and grey (`GREY`, 707070) for secondary text such as labels and glosses. One accent, vermilion (`ACCENT`, C0392B), for emphasis and for questions to the audience. Use it only where it carries meaning (the contrast or element being discussed), not to decorate. Blue (`ACCENT2`, 2E5C8A) is a second colour for visualizations with two contrasting categories, and muted green (`GREEN`, 3A7D44) a third, only when three must be told apart.
+- **Colour:** near-black text (`INK`, 1A1A1A) and grey (`GREY`, 707070) for secondary text such as labels and glosses. One accent, vermilion (`ACCENT`, C0392B), for emphasis and, in decks that have them, for questions to the audience. Use it only where it carries meaning (the contrast or element being discussed), not to decorate. Blue (`ACCENT2`, 2E5C8A) is a second colour for visualizations with two contrasting categories, and muted green (`GREEN`, 3A7D44) a third, only when three must be told apart.
 - **Tables:** booktabs style, with rules above and below the table and a thin rule under the header; no vertical rules, no shading (`table()`).
 - **Size:** everything legible from the back of the room. Body text at least 24 pt; labels, glosses and axis ticks at least 18 pt. Leave out details that do not fit at these sizes.
 - **Drawings:** simple, with a subtle hand-drawn look (matplotlib sketch style, `sketch()`); plot axes stay straight. Draw figures at their final size, so that text in figures has the same point size as on the slide (`canvas()`).
