@@ -194,7 +194,8 @@ def picture_shape(sh, imgdir):
 
 def media_shape(sh, imgdir):
     """An audio clip: its poster picture, which plays or pauses the sound when clicked. A video clip:
-    a video element with the poster picture, which plays or pauses when clicked."""
+    a video element with the poster picture, which plays or pauses when clicked, and shows the
+    poster again when it has played to the end (load() puts a video back to its poster)."""
     def store(blob, ext):
         name = hashlib.md5(blob).hexdigest()[:16] + "." + ext
         path = os.path.join(imgdir, name)
@@ -208,7 +209,8 @@ def media_shape(sh, imgdir):
     clip = store(part.blob, part.partname.ext)
     if sh._element.find(".//" + qn("a:videoFile")) is not None:
         return (f'<video src="img/{clip}" poster="img/{store(poster.blob, poster.ext)}" style="{box([sh])}" '
-                f'preload="auto" playsinline onclick="this.paused?this.play():this.pause()"></video>')
+                f'preload="auto" playsinline onclick="this.paused?this.play():this.pause()" '
+                f'onended="this.load()"></video>')
     play = "const a=this.nextElementSibling;a.paused?a.play():a.pause()"
     return (f'<img src="img/{store(poster.blob, poster.ext)}" style="{box([sh])};cursor:pointer" alt="play" '
             f'onclick="{play}"><audio src="img/{clip}" preload="auto"></audio>')
