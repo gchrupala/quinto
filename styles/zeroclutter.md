@@ -1,6 +1,6 @@
 # zeroclutter
 
-zeroclutter is a style for Quinto decks: spare and mostly monochrome, in the manner of a well-made LaTeX document. Each slide shows one thing, as a figure, a formula, a short prompt or a question, and the explanation is in the speaker notes. It suits talks and lectures whose slides are also read afterwards, with their notes, as a handout.
+zeroclutter is a style for Quinto decks: spare and mostly monochrome, in the manner of a well-made LaTeX document. Each slide shows one thing, as a figure, a formula, a short prompt or a question, and the explanation is given by the speaker or in the speaker notes. It suits talks and lectures, including decks that are read afterwards, with their notes, as a handout.
 
 A deck chooses it with `quinto: style: zeroclutter` in its YAML header; it is also the style of a deck that chooses none. The visual part of the style is set in `src/quinto/styles/zeroclutter.py`, and `style.py` draws with these settings. The other guidelines are about what goes on a slide and in its notes. A project can add its own rules, such as the length of a deck, how often to ask the audience a question, or who the notes are written for.
 
@@ -8,7 +8,7 @@ When asked to check, review or design a deck in this style, apply all of the fol
 
 ## Layout
 
-Slide bodies should be illustrative (figures, illustrations, formulas, short prompts, questions), not dense prose or bullet lists. The explanatory substance belongs in the speaker notes, not the body. Any figure, table or formula reproduced from an external source needs a citation in the notes (author/year, link where practical).
+Slide bodies should be illustrative (figures, illustrations, formulas, short prompts, questions), not dense prose or bullet lists. The explanation belongs in what the speaker says or in the speaker notes, not in the body. Any figure, table or formula reproduced from an external source needs a citation in the notes (author/year, link where practical).
 
 Keep bodies uncluttered: no side text boxes or takeaway lines. A legend is fine when it is simple, clear and unobtrusive; leave it out when it is redundant or adds clutter. Use titles sparingly: most slides need none; use one only where it adds meaning (for example, naming a method).
 
@@ -30,6 +30,4 @@ Show concepts explicitly as objects (dots, boxes, tokens, code in a monospace fo
 
 ## Speaker notes
 
-The speaker notes carry the explanation, so that the deck can be read without the talk. They can be narrative and contain details, but they should still be fairly concise, and they should fit in the notes box at a legible font size (the preview marks notes that overflow). Use simple, clear language, and explain technical terms when they are used.
-
-Stick to the content: no meta commentary about the talk (for example "The last part of today: agents" or "the next slide shows"). Do not repeat what the slide body or a neighbouring slide already says, and define a term before it is first used. Give a reference only when citing a specific passage or using an example, figure or numbers from a source, never just because a section covers the topic; say when numbers are made up.
+The speaker notes of a slide go in its `::: notes` block. They can serve as lecture notes, so that the deck can be read without the talk, or as notes for the speaker. They must fit in the notes box at a legible font size (the preview marks notes that overflow).

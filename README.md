@@ -11,7 +11,7 @@ quinto:
   style: zeroclutter
 ```
 
-Without this setting, a deck is in zeroclutter. Quinto has one style so far, zeroclutter: spare and mostly monochrome, in the manner of a LaTeX document, with text in Libertinus Serif, lines and figures drawn with matplotlib in a lightly hand-drawn manner, and tables in booktabs style. Each slide shows one thing, and the explanation is in the speaker notes. The helpers of `style.py` draw in this style. Its guidelines, for authors and for coding agents that review or write decks, are in [styles/zeroclutter.md](styles/zeroclutter.md). Other styles may be added later.
+Without this setting, a deck is in zeroclutter. Quinto has one style so far, zeroclutter: spare and mostly monochrome, in the manner of a LaTeX document, with text in Libertinus Serif, lines and figures drawn with matplotlib in a lightly hand-drawn manner, and tables in booktabs style. Each slide shows one thing, and the explanation is given by the speaker or in the speaker notes. The helpers of `style.py` draw in this style. Its guidelines, for authors and for coding agents that review or write decks, are in [styles/zeroclutter.md](styles/zeroclutter.md). Other styles may be added later.
 
 In the code, a style is a module of settings in `src/quinto/styles/`: colours, fonts and their files, sizes, the line height, the template, the matplotlib settings and the CSS for reveal.js. The helpers of `style.py`, the Markdown slides, the preview, the reveal.js page and `quinto fonts` take these settings from the style of the deck. A project can also have a style of its own: give the path of a Python file instead of a name (`style: mystyle.py`, relative to the .qmd). The file can start from zeroclutter and redefine what differs; see `styles/zeroclutter.py`.
 
