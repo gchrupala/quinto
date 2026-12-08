@@ -174,7 +174,8 @@ function check() {
     // the space after the last paragraph does not count
     const last = t.lastElementChild, after = last ? parseFloat(getComputedStyle(last).marginBottom) : 0;
     // LibreOffice sets the notes about 4 pt lower than the browser; keep that margin
-    const over = t.offsetHeight - after > room - 4 * PT;
+    // a row of a table wider than the notes counts too: it wraps in the .pptx
+    const over = t.offsetHeight - after > room - 4 * PT || t.scrollWidth > t.clientWidth + 1;
     nb.classList.toggle("overflow", over);
     if (over) overflow.push(+w.dataset.n);
   }
@@ -282,7 +283,7 @@ notes_seen = []
 def read_notes():
     # the title slide comes from the YAML header and has no notes
     sections = [("title", "")] + qmdfile.Qmd(QMD).all_notes()
-    return [{"key": k, "text": v, "paras": notesfile.to_html(v)} for k, v in sections]
+    return [{"key": k, "text": v, "paras": notesfile.to_html(v, STYLE)} for k, v in sections]
 
 
 def publish(changed):

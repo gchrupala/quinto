@@ -132,14 +132,15 @@ def notes(s, text):
     """Speaker notes from Markdown (see notesfile.paragraphs)."""
     from . import notesfile
     tf = s.notes_slide.notes_text_frame
-    for i, para in enumerate(notesfile.paragraphs(text)):
+    for i, para in enumerate(notesfile.paragraphs(text, STYLE)):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.space_after = Pt(NOTES_SPACE)
         # explicit indents on every paragraph: LibreOffice loses the one of the notes master otherwise
         pPr = p._p.get_or_add_pPr()
         mark = para["mark"]
         pPr.set("marL", str(_notes_marL() + Pt(para["level"] * LIST_INDENT)))
-        pPr.set("indent", str(-Pt(LIST_HANG) if mark else 0))
+        if not para.get("tabs"):  # LibreOffice ignores the tab stops of a paragraph with an indent
+            pPr.set("indent", str(-Pt(LIST_HANG) if mark else 0))
         if mark == "•":
             etree.SubElement(pPr, qn("a:buFont"), typeface=SERIF)
             etree.SubElement(pPr, qn("a:buChar"), char="•")
@@ -148,6 +149,10 @@ def notes(s, text):
             etree.SubElement(pPr, qn("a:buAutoNum"), type="arabicPeriod", startAt=mark[:-1])
         else:
             etree.SubElement(pPr, qn("a:buNone"))
+        if para.get("tabs"):  # a row of a table: its columns start at tab stops
+            tabs = etree.SubElement(pPr, qn("a:tabLst"))
+            for x in para["tabs"]:
+                etree.SubElement(tabs, qn("a:tab"), pos=str(int(Pt(x))), algn="l")
         for text, f in para["runs"]:
             if text == "\n":
                 p.add_line_break()

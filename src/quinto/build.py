@@ -334,7 +334,7 @@ def notes_html(text):
     in the preview: list items hang their mark in the indent."""
     from quinto import notesfile
     out = []
-    for p in notesfile.to_html(text):
+    for p in notesfile.to_html(text, style.STYLE):
         hang = LIST_HANG if p["mark"] else 0
         mark = f'<span style="display:inline-block;width:{LIST_HANG}pt;text-indent:0">{p["mark"]}</span>' if hang else ""
         out.append(f'<p style="padding-left:{p["level"] * LIST_INDENT + hang}pt;text-indent:{-hang}pt">'
