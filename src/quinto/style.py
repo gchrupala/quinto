@@ -434,11 +434,14 @@ def audio(s, path, cx, cy, size=40, color=INK):
     return sh
 
 
-def video(s, path, x, y, w=None, h=None, poster="first"):
+def video(s, path, x, y, w=None, h=None, poster="first", play=True):
     """A video clip (an MP4) at (x, y), w × h slide inches, that plays when clicked. Give w or h, or
     neither for the full width of the slide; the other follows from the video. The picture shown
     before it plays (and in the PDFs) is the poster: "first" or "last" frame of the video, taken with
-    ffmpeg, or the path of an image."""
+    ffmpeg, or the path of an image. With play (the default), the poster carries a play symbol in
+    its middle, so that the slide shows it is a video; play=(fx, fy) puts the symbol elsewhere, at
+    fractions of the width and height of the poster, and play=False leaves it out. The slide number
+    stays on top of the video."""
     if poster in ("first", "last"):
         frame = poster
         poster = fig_path("poster", (os.path.abspath(path), os.path.getmtime(path), frame))
@@ -447,6 +450,8 @@ def video(s, path, x, y, w=None, h=None, poster="first"):
             seek = ["-sseof", "-0.1"] if frame == "last" else []
             subprocess.run(["ffmpeg", "-v", "error", "-y", *seek, "-i", path, "-frames:v", "1",
                             "-update", "1", poster], check=True)
+    if play:
+        poster = _play_poster(poster, (0.5, 0.5) if play is True else tuple(play))
     from PIL import Image
     with Image.open(poster) as im:
         aspect = im.height / im.width
@@ -454,8 +459,44 @@ def video(s, path, x, y, w=None, h=None, poster="first"):
         w = W
     w = w if w is not None else h / aspect
     h = h if h is not None else w * aspect
-    return s.shapes.add_movie(path, Inches(x), Inches(y), Inches(w), Inches(h),
-                              poster_frame_image=poster, mime_type="video/mp4")
+    movie = s.shapes.add_movie(path, Inches(x), Inches(y), Inches(w), Inches(h),
+                               poster_frame_image=poster, mime_type="video/mp4")
+    _number_on_top(s)
+    return movie
+
+
+def _play_poster(poster, at):
+    """A copy of the poster with a play symbol, a white triangle in a dark disc, centred at the
+    fractions at = (fx, fy) of its width and height."""
+    out = fig_path("poster_play", (os.path.abspath(poster), os.path.getmtime(poster), at))
+    if os.path.exists(out):
+        return out
+    from PIL import Image, ImageDraw
+    with Image.open(poster) as im:
+        im = im.convert("RGBA")
+    d = int(0.1 * min(im.width, im.height * 1.6))  # the diameter of the disc, in pixels
+    k = 4  # drawn larger, then reduced, for smooth edges
+    mark = Image.new("RGBA", (d * k, d * k), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(mark)
+    draw.ellipse((0, 0, d * k - 1, d * k - 1), fill=(int(INK[0:2], 16), int(INK[2:4], 16),
+                                                     int(INK[4:6], 16), 150))
+    r = d * k / 2
+    draw.polygon([(r - 0.28 * r, r - 0.42 * r), (r - 0.28 * r, r + 0.42 * r), (r + 0.48 * r, r)],
+                 fill=(255, 255, 255, 235))
+    mark = mark.resize((d, d), Image.LANCZOS)
+    im.alpha_composite(mark, (round(at[0] * im.width - d / 2), round(at[1] * im.height - d / 2)))
+    im.convert("RGB").save(out)
+    return out
+
+
+def _number_on_top(s):
+    """Move the slide number of slide s to the end of its shapes, so that it is drawn on top."""
+    tree = s.shapes._spTree
+    for sp in list(tree):
+        ph = sp.find(".//" + qn("p:ph"))
+        if ph is not None and ph.get("type") == "sldNum":
+            tree.remove(sp)
+            tree.append(sp)
 
 
 # ── saving ──────────────────────────────────────────────────────────────────
